@@ -1,5 +1,5 @@
-# **🏪 Gestión de Inventario para Tienda de Tecnología - TechZone **#
-**📌Contexto del Problema**
+# 🏪 Gestión de Inventario para Tienda de Tecnología - TechZone 
+## **📌Contexto del Problema**
 
 TechZone es una tienda de tecnología que vende dispositivos electrónicos como laptops, teléfonos, accesorios y componentes electrónicos. Con el crecimiento del comercio digital y la alta demanda, la tienda enfrenta varios problemas relacionados con la gestión de inventario y ventas:
 
@@ -13,7 +13,7 @@ Falta de automatización: Los registros de ventas se realizan de forma manual, l
 
 Para resolver estos problemas, TechZone ha implementado una base de datos en PostgreSQL para gestionar de manera eficiente su inventario, ventas, clientes y proveedores.
 
-**📋 Especificaciones del Sistema**
+## **📋 Especificaciones del Sistema**
 
 El sistema tiene como objetivo:
 
@@ -27,7 +27,7 @@ El sistema tiene como objetivo:
 
 **Consultas avanzadas:** Permitir el análisis de datos, como productos más vendidos y clientes frecuentes.
 
-**Procedimientos almacenados:** Validar que el stock sea suficiente antes de procesar una venta y garantizar que no se vendan productos agotados.
+## **Procedimientos almacenados:** Validar que el stock sea suficiente antes de procesar una venta y garantizar que no se vendan productos agotados.
 ```code
 📂 repo/
 │
@@ -38,6 +38,6 @@ El sistema tiene como objetivo:
 ├── procedureAndFunctions.sql   # Procedimientos y funciones para gestionar ventas y transacciones
 └── README.md                   # Documentación y guía de uso
 ```
-**Modelo_er**
+## **Modelo_er**
 ![alt text](https://raw.githubusercontent.com/jmcc-137/Examen_PostgresSQL/refs/heads/develop/modelo_er.png)
 
