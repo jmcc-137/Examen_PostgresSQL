@@ -85,3 +85,50 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER trg_registrar_cambio_precio
 AFTER UPDATE OF precio ON productos
 FOR EACH ROW EXECUTE FUNCTION registrar_cambio_precio();
+
+-- #5
+
+
+CREATE OR REPLACE FUNCTION bloquear_eliminacion_proveedor() RETURNS TRIGGER AS $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM productos WHERE proveedor_id = OLD.id) THEN
+        RAISE EXCEPTION 'No se puede eliminar el proveedor con productos activos';
+    END IF;
+    RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_bloquear_eliminacion_proveedor
+BEFORE DELETE ON proveedores
+FOR EACH ROW EXECUTE FUNCTION bloquear_eliminacion_proveedor();
+
+
+
+-- #6
+
+CREATE OR REPLACE FUNCTION validar_fecha_venta() RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.fecha > NOW() THEN
+        RAISE EXCEPTION 'La fecha de la venta no puede ser futura';
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_validar_fecha_venta
+BEFORE INSERT ON ventas
+FOR EACH ROW EXECUTE FUNCTION validar_fecha_venta();
+
+-- #7 y 8
+CREATE OR REPLACE FUNCTION activar_cliente_inactivo() RETURNS TRIGGER AS $$
+BEGIN
+    IF (SELECT COUNT(*) FROM ventas WHERE cliente_id = NEW.cliente_id AND fecha > NOW() - INTERVAL '6 months') = 0 THEN
+        UPDATE clientes SET estado = 'activo' WHERE id = NEW.cliente_id;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_activar_cliente_inactivo
+BEFORE INSERT ON ventas
+FOR EACH ROW EXECUTE FUNCTION activar_cliente_inactivo();
