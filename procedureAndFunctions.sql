@@ -24,33 +24,8 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-INSERT INTO clientes (nombre, correo, telefono, estado) 
-VALUES ('Cliente Prueba', 'clienteprueba@example.com', '123456789', 'activo');
-INSERT INTO productos (nombre, categoria, precio, stock, proveedor_id) 
-VALUES 
-('Producto A', 'Categoría 1', 100.00, 10, 1),
-('Producto B', 'Categoría 2', 50.00, 5, 1);
 
-SELECT registrar_venta(
-999, 
-    '[{"producto_id": "1", "cantidad": 2, "precio_unitario": 100.00}, {"producto_id": "2", "cantidad": 1, "precio_unitario": 50.00}]'::JSONB
-);
-
-SELECT registrar_venta(
-    1, 
-    '[{"producto_id": "1", "cantidad": 20, "precio_unitario": 100.00}]'::JSONB
-);
-
-SELECT registrar_venta(
-    999, -- Cliente que no existe
-    '[{"producto_id": "1", "cantidad": 1, "precio_unitario": 100.00}]'::JSONB
-);
-
-SELECT * FROM ventas;
-
-SELECT * FROM ventas_detalle;
-
-SELECT * FROM productos;
+--TRIGGERS
 
 
 -- #1
@@ -80,3 +55,33 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER trg_registrar_auditoria
 AFTER INSERT ON ventas
 FOR EACH ROW EXECUTE FUNCTION registrar_auditoria();
+
+
+-- #3
+CREATE OR REPLACE FUNCTION notificar_producto_agotado() RETURNS TRIGGER AS $$
+BEGIN
+    IF (SELECT stock FROM productos WHERE id = NEW.producto_id) = 0 THEN
+        INSERT INTO alertas_stock (producto_id, nombre_producto, mensaje, generado_en)
+        VALUES (NEW.producto_id, (SELECT nombre FROM productos WHERE id = NEW.producto_id), 'Producto agotado', NOW());
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_notificar_producto_agotado
+AFTER UPDATE OF stock ON productos
+FOR EACH ROW EXECUTE FUNCTION notificar_producto_agotado();
+
+
+-- #4
+CREATE OR REPLACE FUNCTION registrar_cambio_precio() RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO historial_precios (producto_id, precio_anterior, precio_nuevo, cambiado_en)
+    VALUES (NEW.id, OLD.precio, NEW.precio, NOW());
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_registrar_cambio_precio
+AFTER UPDATE OF precio ON productos
+FOR EACH ROW EXECUTE FUNCTION registrar_cambio_precio();
