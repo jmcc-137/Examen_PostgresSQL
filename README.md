@@ -27,7 +27,9 @@ El sistema tiene como objetivo:
 
 **Consultas avanzadas:** Permitir el análisis de datos, como productos más vendidos y clientes frecuentes.
 
-## **Procedimientos almacenados:** Validar que el stock sea suficiente antes de procesar una venta y garantizar que no se vendan productos agotados.
+**Procedimientos almacenados:** Validar que el stock sea suficiente antes de procesar una venta y garantizar que no se vendan productos agotados.
+
+## **📂Estructura del proyecto**
 ```code
 📂 repo/
 │
@@ -41,3 +43,14 @@ El sistema tiene como objetivo:
 ## **Modelo_er**
 ![alt text](https://raw.githubusercontent.com/jmcc-137/Examen_PostgresSQL/refs/heads/develop/modelo_er.png)
 
+## **¿Como instalar?**
+```code
+1.Abre tu terminal o powershell
+2.Escribe: [text](https://github.com/jmcc-137/Examen_PostgresSQL.git)
+3.Despues de eso escribe code .
+4.Posterior a eso se abrirá vs code y podras ejecutar el proyecto
+```
+
+### Autores
+-David Castillo
+-Juan Crispin
