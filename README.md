@@ -1,5 +1,5 @@
 # 🏪 Gestión de Inventario para Tienda de Tecnología - TechZone 
-## **📌Contexto del Problema**
+## **📌 Contexto del Problema**
 
 TechZone es una tienda de tecnología que vende dispositivos electrónicos como laptops, teléfonos, accesorios y componentes electrónicos. Con el crecimiento del comercio digital y la alta demanda, la tienda enfrenta varios problemas relacionados con la gestión de inventario y ventas:
 
@@ -29,7 +29,7 @@ El sistema tiene como objetivo:
 
 **Procedimientos almacenados:** Validar que el stock sea suficiente antes de procesar una venta y garantizar que no se vendan productos agotados.
 
-## **📂Estructura del proyecto**
+## **📂 Estructura del proyecto**
 ```code
 📂 repo/
 │
@@ -46,11 +46,14 @@ El sistema tiene como objetivo:
 ## **¿Como instalar?**
 ```code
 1.Abre tu terminal o powershell
-2.Escribe: [text](https://github.com/jmcc-137/Examen_PostgresSQL.git)
+2.Escribe: https://github.com/jmcc-137/Examen_PostgresSQL.git
 3.Despues de eso escribe code .
 4.Posterior a eso se abrirá vs code y podras ejecutar el proyecto
 ```
 
-### Autores
--David Castillo
--Juan Crispin
+## Autores
+- David Castillo
+- Juan Crispin
+
+## Año
+- 2025
